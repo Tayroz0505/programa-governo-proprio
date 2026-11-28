@@ -4,142 +4,277 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Governo Próprio · Governe você mesmo o seu tributo</title>
-<meta name="description" content="Governo Próprio: o programa que coloca o empresário no comando dos próprios impostos, dentro da lei. +102 empresários já pagam menos.">
+<meta name="description" content="Governo Próprio: eu economizo até R$ 32.300 em tributos e reinvisto nos meus negócios. Meus clientes têm, em média, 98% de desconto.">
 <meta property="og:title" content="Governo Próprio · Governe você mesmo o seu tributo">
-<meta property="og:description" content="+102 empresários já pagam menos imposto, dentro da lei.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:description" content="Economizo até R$ 32.300 em tributos e reinvisto nos meus negócios. +102 empresários já seguem o método.">
+<meta property="og:image" content="img/noite.webp">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='%2322c55e' text-anchor='middle'%3EGP%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#07090a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='%2322c55e' text-anchor='middle'%3EGP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a0a; --card:#141414; --line:#232323; --txt:#f4f4f2; --mute:#a3a39e;
-    --verde:#22c55e; --verde-esc:#15803d; --verde-sua:rgba(34,197,94,.12);
+    --bg:#07090a; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.08);
+    --txt:#f5f5f2; --mute:#a6a7a2; --verde:#22c55e; --verde-claro:#4ade80;
+    --ouro:#e8b46a; --verde-sua:rgba(34,197,94,.12);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{
+    color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:var(--bg);
+  }
+  /* fundo em degradê vivo (lembra o desfoque da foto de capa) */
+  .fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+      radial-gradient(120% 70% at 85% 0%, rgba(232,180,106,.16) 0%, transparent 55%),
+      radial-gradient(90% 60% at 0% 35%, rgba(34,197,94,.13) 0%, transparent 60%),
+      radial-gradient(100% 70% at 100% 100%, rgba(34,197,94,.10) 0%, transparent 60%),
+      linear-gradient(180deg,#0b0d0e 0%,#07090a 45%,#050606 100%)}
+  .fundo i{position:absolute;border-radius:50%;filter:blur(42px);opacity:.35;animation:flutuar 18s ease-in-out infinite}
+  .fundo i:nth-child(1){width:220px;height:220px;background:#e8b46a;top:8%;right:-60px}
+  .fundo i:nth-child(2){width:260px;height:260px;background:#16a34a;top:45%;left:-110px;animation-delay:-6s;opacity:.22}
+  .fundo i:nth-child(3){width:180px;height:180px;background:#f5d0a0;bottom:6%;right:-40px;animation-delay:-11s;opacity:.18}
+  @keyframes flutuar{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+
   img{display:block;max-width:100%}
-  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
-  h1,h2,.marca{font-family:Sora,Inter,sans-serif}
+  .wrap{max-width:540px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.marca,.n{font-family:Sora,Inter,sans-serif}
+
+  /* barra de progresso */
+  .progresso{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--verde),var(--ouro));z-index:20}
 
   /* topo */
-  .hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.15) 0%,rgba(10,10,10,.35) 45%,var(--bg) 92%)}
-  .hero .wrap{position:relative;z-index:1;padding-bottom:28px;width:100%}
-  .marca{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);background:rgba(10,10,10,.6);border:1px solid rgba(34,197,94,.35);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
-  .marca::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 10px var(--verde)}
-  h1{font-size:clamp(2.1rem,9vw,2.9rem);line-height:1.05;font-weight:800;margin:16px 0 12px;letter-spacing:-.02em}
-  h1 em{font-style:normal;color:var(--verde)}
-  .sub{color:#d6d6d2;font-size:1.02rem;max-width:30ch}
+  .hero{position:relative;height:100svh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden}
+  .hero .foto{position:absolute;inset:0;will-change:transform}
+  .hero .foto img{width:100%;height:100%;object-fit:cover;object-position:42% 22%}
+  .hero::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(180deg,rgba(7,9,10,.05) 0%,rgba(7,9,10,.10) 40%,rgba(7,9,10,.75) 72%,var(--bg) 96%),
+      linear-gradient(90deg,rgba(7,9,10,.45) 0%,transparent 55%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:34px;width:100%}
+  .marca{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--verde-claro);background:rgba(7,9,10,.55);border:1px solid rgba(34,197,94,.35);padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px)}
+  .marca::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 10px var(--verde);animation:pulsar 2s infinite}
+  @keyframes pulsar{50%{opacity:.35}}
+  h1{font-size:clamp(2.3rem,10vw,3.2rem);line-height:1.02;font-weight:800;margin:16px 0 12px;letter-spacing:-.03em}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--verde-claro),var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:#d9d9d4;font-size:1.03rem;max-width:32ch}
+  .hero .linha{display:block;overflow:hidden}
+  .hero .linha span{display:inline-block;transform:translateY(105%);animation:subir .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero .linha:nth-child(2) span{animation-delay:.12s}
+  .hero .linha:nth-child(3) span{animation-delay:.24s}
+  @keyframes subir{to{transform:none}}
+  .rolar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;width:22px;height:34px;border:2px solid rgba(255,255,255,.35);border-radius:12px}
+  .rolar::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:desce 1.6s infinite}
+  @keyframes desce{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
   /* botão */
-  .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:17px 20px;border-radius:14px;background:var(--verde);color:#04130a;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 10px 30px rgba(34,197,94,.28);transition:transform .15s ease, box-shadow .15s ease}
+  .cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:17px 20px;border-radius:14px;background:var(--verde);color:#04130a;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 12px 34px rgba(34,197,94,.3);transition:transform .15s ease}
+  .cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:brilho 3.2s ease-in-out infinite}
+  @keyframes brilho{0%,60%{left:-60%}100%{left:130%}}
   .cta:active{transform:scale(.98)}
   .cta svg{width:22px;height:22px;flex:none}
   .cta-nota{text-align:center;color:var(--mute);font-size:.82rem;margin-top:9px}
 
-  section{padding:34px 0}
-  h2{font-size:1.45rem;font-weight:700;line-height:1.2;margin-bottom:16px;letter-spacing:-.01em}
-  h2 span{color:var(--verde)}
+  section{padding:46px 0}
+  .rotulo{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);font-weight:700;margin-bottom:10px}
+  h2{font-size:clamp(1.55rem,6.5vw,1.9rem);font-weight:800;line-height:1.15;margin-bottom:14px;letter-spacing:-.02em}
+  h2 span{color:var(--verde-claro)}
+  p.lead{color:#d3d3ce;font-size:1.02rem}
 
-  /* prova */
-  .prova{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .num b{display:block;font-family:Sora,sans-serif;font-size:1.9rem;line-height:1;color:var(--verde);margin-bottom:6px}
-  .num small{color:var(--mute);font-size:.86rem;line-height:1.35;display:block}
+  /* revelar ao rolar */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+  .rv.on{opacity:1;transform:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+  /* foto com borda em degradê (fundo se funde) */
+  .foto-aut{position:relative;border-radius:22px;overflow:hidden;isolation:isolate}
+  .foto-aut img{width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.8,.2,1);filter:saturate(.85) contrast(1.05)}
+  .foto-aut.on img{transform:scale(1)}
+  .foto-aut::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,9,10,.92) 100%),radial-gradient(120% 90% at 50% 30%,transparent 55%,rgba(7,9,10,.6) 100%)}
+  .foto-aut figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;font-family:Sora,sans-serif;font-weight:700;font-size:1.05rem;line-height:1.3}
+  .foto-aut figcaption small{display:block;font-family:Inter,sans-serif;font-weight:500;color:var(--mute);font-size:.8rem;margin-top:2px}
+
+  /* história em linha do tempo */
+  .tempo{position:relative;margin-top:26px;padding-left:26px}
+  .tempo::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tempo .trilho{position:absolute;left:7px;top:6px;width:2px;height:0;background:linear-gradient(var(--verde),var(--ouro));transition:height .2s linear}
+  .tempo li{list-style:none;position:relative;padding-bottom:22px}
+  .tempo li:last-child{padding-bottom:0}
+  .tempo li::before{content:"";position:absolute;left:-25px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:all .5s}
+  .tempo li.on::before{border-color:var(--verde);background:var(--verde);box-shadow:0 0 0 5px rgba(34,197,94,.15)}
+  .tempo strong{display:block;font-family:Sora,sans-serif;font-size:1.02rem;margin-bottom:2px}
+  .tempo p{color:var(--mute);font-size:.95rem}
+  .tempo b{color:var(--txt)}
+
+  /* números */
+  .numeros{display:grid;gap:12px}
+  .num{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;backdrop-filter:blur(6px)}
+  .num .n{display:block;font-size:clamp(2.4rem,11vw,3rem);font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(90deg,var(--verde-claro),var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+  .num small{display:block;color:var(--mute);margin-top:8px;font-size:.92rem;line-height:1.4}
+  .num small b{color:var(--txt)}
+  .barra{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:14px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--verde),var(--ouro));transition:width 2s cubic-bezier(.2,.8,.2,1)}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .duas .n{font-size:clamp(1.9rem,8vw,2.3rem)}
+
+  /* conversa */
+  .chat{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:.96rem;line-height:1.4;opacity:0;transform:translateY(14px) scale(.98);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+  .msg.on{opacity:1;transform:none}
+  .msg.ele{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:5px}
+  .msg.eu{align-self:flex-end;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-bottom-right-radius:5px}
+  .msg .quem{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+  .digitando{align-self:flex-end;display:none;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(22,163,74,.35)}
+  .digitando.on{display:flex}
+  .digitando i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:pul 1s infinite}
+  .digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+  @keyframes pul{50%{opacity:1;transform:translateY(-3px)}}
 
   /* passos */
-  .passos{list-style:none;display:grid;gap:10px;counter-reset:p}
-  .passos li{counter-increment:p;display:grid;grid-template-columns:38px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
-  .passos li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--verde-sua);color:var(--verde);font-family:Sora,sans-serif;font-weight:800}
-  .passos strong{display:block;margin-bottom:2px}
+  .passos{list-style:none;display:grid;gap:10px;counter-reset:p;margin-top:8px}
+  .passos li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .passos li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--verde-sua);color:var(--verde-claro);font-family:Sora,sans-serif;font-weight:800}
+  .passos strong{display:block;margin-bottom:2px;font-family:Sora,sans-serif}
   .passos p{color:var(--mute);font-size:.93rem}
 
-  /* quem */
-  .quem{display:grid;gap:16px}
-  .quem img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%}
-  .quem p{color:#d6d6d2}
-  .quem p + p{margin-top:10px}
+  /* faixa de frase */
+  .faixa{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:10px 0;white-space:nowrap}
+  .faixa div{display:inline-block;animation:correr 26s linear infinite;font-family:Sora,sans-serif;font-weight:700;font-size:1.05rem;color:rgba(255,255,255,.55)}
+  .faixa span{color:var(--verde-claro);margin:0 14px}
+  @keyframes correr{to{transform:translateX(-50%)}}
 
-  /* galeria */
-  .galeria{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
-  .galeria img:first-child{grid-column:span 2;aspect-ratio:4/3;object-position:50% 30%}
-
-  .final{background:linear-gradient(160deg,#0f1f14 0%,var(--card) 70%);border:1px solid rgba(34,197,94,.25);border-radius:20px;padding:24px 18px;text-align:center}
+  .final{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(34,197,94,.14) 0%,rgba(232,180,106,.08) 60%,rgba(255,255,255,.03) 100%);border:1px solid rgba(34,197,94,.28);border-radius:22px;padding:28px 20px;text-align:center}
   .final h2{margin-bottom:8px}
   .final p{color:var(--mute)}
-
-  .ig{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:14px;border-radius:14px;border:1px solid var(--line);color:var(--txt);text-decoration:none;font-weight:600}
+  .ig{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:14px;border-radius:14px;border:1px solid var(--line);color:var(--txt);text-decoration:none;font-weight:600;background:var(--card)}
   .ig svg{width:20px;height:20px}
 
-  footer{padding:28px 0 40px;color:#6f6f6a;font-size:.76rem;text-align:center}
+  footer{padding:28px 0 110px;color:#6f706b;font-size:.76rem;text-align:center}
   footer p + p{margin-top:8px}
 
-  .flutua{position:fixed;left:50%;bottom:14px;transform:translate(-50%,120px);width:calc(100% - 28px);max-width:490px;z-index:10;transition:transform .3s ease}
+  .flutua{position:fixed;left:50%;bottom:14px;transform:translate(-50%,130px);width:calc(100% - 28px);max-width:500px;z-index:10;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .flutua.on{transform:translate(-50%,0)}
   .flutua .cta{margin:0}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .rv,.msg{opacity:1;transform:none}
+    .hero .linha span{transform:none}
+  }
 </style>
 </head>
 <body>
+<div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
 
+<!-- TOPO -->
 <header class="hero">
-  <img src="img/hero.webp" alt="Elieser Camargo, criador do Governo Próprio" fetchpriority="high">
+  <div class="foto" id="foto-topo"><img src="img/noite.webp" alt="Elieser Camargo, criador do Governo Próprio" fetchpriority="high"></div>
   <div class="wrap">
     <span class="marca">Governo Próprio</span>
-    <h1>Governe <em>você mesmo</em> o seu tributo.</h1>
-    <p class="sub">Você decide tudo na sua empresa. Menos uma coisa: quanto paga de imposto. O Governo Próprio muda isso, dentro da lei.</p>
+    <h1>
+      <span class="linha"><span>Governe</span></span>
+      <span class="linha"><span><em>você mesmo</em></span></span>
+      <span class="linha"><span>o seu tributo.</span></span>
+    </h1>
+    <p class="sub">Eu parei de deixar o imposto decidir pelo meu negócio. Hoje ensino empresários a fazer o mesmo, dentro da lei.</p>
     <a class="cta js-wa" id="cta-topo" href="https://wa.me/5549998114221" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
       Quero governar meu tributo
     </a>
     <p class="cta-nota">Conversa direta comigo no WhatsApp</p>
   </div>
+  <div class="rolar" aria-hidden="true"></div>
 </header>
 
 <main class="wrap">
 
+  <!-- NÚMEROS -->
   <section>
-    <div class="prova">
-      <div class="num"><b>+102</b><small>empresários já pagam menos imposto</small></div>
-      <div class="num"><b>100%</b><small>dentro da lei, com estrutura legal</small></div>
+    <p class="rotulo rv">Resultados reais</p>
+    <h2 class="rv d1">Números que <span>falam por mim</span></h2>
+    <div class="numeros">
+      <div class="num rv">
+        <span class="n" data-conta="32300" data-prefixo="R$ " data-milhar="1">R$ 0</span>
+        <small><b>economizo em tributos</b>, e reinvisto tudo nos meus negócios</small>
+        <div class="barra"><i data-largura="100"></i></div>
+      </div>
+      <div class="duas">
+        <div class="num rv d1">
+          <span class="n" data-conta="98" data-sufixo="%">0%</span>
+          <small>de <b>desconto médio</b> dos meus clientes</small>
+          <div class="barra"><i data-largura="98"></i></div>
+        </div>
+        <div class="num rv d2">
+          <span class="n" data-conta="102" data-prefixo="+">+0</span>
+          <small><b>empresários</b> já pagam menos</small>
+          <div class="barra"><i data-largura="80"></i></div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <div class="faixa" aria-hidden="true"><div>
+    Governe você mesmo o seu tributo <span>●</span> 100% dentro da lei <span>●</span> Testado nas minhas lojas <span>●</span> Governo Próprio <span>●</span>
+    Governe você mesmo o seu tributo <span>●</span> 100% dentro da lei <span>●</span> Testado nas minhas lojas <span>●</span> Governo Próprio <span>●</span>
+  </div></div>
+
+  <!-- HISTÓRIA -->
   <section>
-    <h2>Como funciona o <span>Governo Próprio</span></h2>
-    <ol class="passos">
-      <li><div><strong>Raio-x</strong><p>Você me conta como a sua empresa paga imposto hoje. Sem compromisso.</p></div></li>
-      <li><div><strong>Estrutura</strong><p>Desenhamos o caminho legal para você pagar só o que é devido, nem um real a mais.</p></div></li>
-      <li><div><strong>Comando</strong><p>Você passa a decidir, com clareza, quanto e como paga. O tributo deixa de mandar em você.</p></div></li>
+    <p class="rotulo rv">Minha história</p>
+    <h2 class="rv d1">Eu fiz primeiro <span>no meu próprio negócio</span></h2>
+    <figure class="foto-aut rv d2">
+      <img src="img/hero.webp" alt="Elieser Camargo de casaco cinza" loading="lazy" style="object-position:50% 18%">
+      <figcaption>Empresário antes de consultor.<small>Elieser Camargo · criador do Governo Próprio</small></figcaption>
+    </figure>
+    <ol class="tempo" id="tempo">
+      <span class="trilho" id="trilho"></span>
+      <li><strong>Eu pagava como todo mundo</strong><p>Imposto alto, sem questionar. Achava que era o preço de ter empresa.</p></li>
+      <li><strong>Fui olhar os números das minhas lojas</strong><p>Descobri que estava pagando <b>muito mais do que precisava</b>, todo mês.</p></li>
+      <li><strong>Montei a minha estrutura</strong><p>Reorganizei tudo dentro da lei. Sem jeitinho, sem risco.</p></li>
+      <li><strong>Hoje economizo até R$ 32.300</strong><p>Esse dinheiro, que ia embora em tributo, agora é <b>investido nos meus negócios</b>.</p></li>
+      <li><strong>Criei o Governo Próprio</strong><p>Para que outros empresários assumam o comando dos próprios tributos.</p></li>
     </ol>
   </section>
 
-  <section class="quem">
-    <img src="img/cafe.webp" alt="Elieser Camargo sorrindo em um café" loading="lazy">
-    <div>
-      <h2>Fiz primeiro <span>nas minhas lojas</span></h2>
-      <p>Antes de ensinar qualquer empresário, testei tudo no meu próprio negócio. Quando vi o quanto eu pagava a mais sem precisar, criei o Governo Próprio.</p>
-      <p>Hoje eu ajudo empresários a assumirem o comando dos próprios tributos, com segurança e sem jeitinho.</p>
+  <!-- CONVERSA -->
+  <section>
+    <p class="rotulo rv">Na prática</p>
+    <h2 class="rv d1">Uma conversa <span>que muda o jogo</span></h2>
+    <div class="chat" id="chat">
+      <div class="msg ele"><span class="quem">Empresário</span>Eu pago imposto demais, mas achei que não tinha o que fazer…</div>
+      <div class="msg eu"><span class="quem">Elieser</span>Eu também achava. Até olhar os números das minhas lojas.</div>
+      <div class="msg ele"><span class="quem">Empresário</span>E é legal mesmo? Não quero dor de cabeça.</div>
+      <div class="msg eu"><span class="quem">Elieser</span>100% dentro da lei. Hoje economizo até R$ 32.300 e reinvisto no meu negócio.</div>
+      <div class="msg ele"><span class="quem">Empresário</span>E por onde eu começo?</div>
+      <div class="msg eu"><span class="quem">Elieser</span>Me chama no WhatsApp. A gente faz o raio-x da sua empresa. 👇</div>
+      <div class="digitando" id="digitando"><i></i><i></i><i></i></div>
     </div>
   </section>
 
+  <!-- COMO FUNCIONA -->
   <section>
-    <div class="galeria">
-      <img src="img/noite.webp" alt="Elieser Camargo" loading="lazy">
-      <img src="img/avenida.webp" alt="Elieser Camargo na avenida" loading="lazy">
-      <img src="img/cachoeira.webp" alt="Elieser Camargo em uma cachoeira" loading="lazy">
-    </div>
+    <p class="rotulo rv">O método</p>
+    <h2 class="rv d1">Como funciona o <span>Governo Próprio</span></h2>
+    <ol class="passos">
+      <li class="rv"><div><strong>Raio-x</strong><p>Você me conta como a sua empresa paga imposto hoje.</p></div></li>
+      <li class="rv d1"><div><strong>Estrutura</strong><p>Desenhamos o caminho legal para você pagar só o que é devido.</p></div></li>
+      <li class="rv d2"><div><strong>Comando</strong><p>Você passa a decidir quanto e como paga. O tributo deixa de mandar em você.</p></div></li>
+    </ol>
   </section>
 
+  <!-- AUTORIDADE -->
   <section>
-    <div class="final">
+    <figure class="foto-aut rv">
+      <img src="img/avenida.webp" alt="Elieser Camargo à noite na cidade" loading="lazy" style="object-position:50% 30%">
+      <figcaption>Do meu negócio para o seu.<small>Elieser Camargo · Governo Próprio</small></figcaption>
+    </figure>
+  </section>
+
+  <!-- FINAL -->
+  <section>
+    <div class="final rv">
       <h2>Pronto para <span>governar</span> o seu tributo?</h2>
       <p>Me chama no WhatsApp e conta como está a sua empresa hoje.</p>
       <a class="cta js-wa" id="cta-final" href="https://wa.me/5549998114221" target="_blank" rel="noopener">
@@ -147,7 +282,7 @@
         Falar comigo agora
       </a>
     </div>
-    <a class="ig" id="link-ig" href="https://www.instagram.com/elieser_camargoof/" target="_blank" rel="noopener">
+    <a class="ig rv" id="link-ig" href="https://www.instagram.com/elieser_camargoof/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
       @elieser_camargoof
     </a>
@@ -164,52 +299,114 @@
 
 <footer class="wrap">
   <p>© 2026 Governo Próprio · Elieser Camargo</p>
+  <p>Resultados individuais variam conforme a situação de cada empresa.</p>
   <p>Este site registra visitas e cliques de forma anônima (cidade aproximada, tipo de aparelho e origem do acesso) para melhorar o atendimento. Não guardamos o seu IP nem dados pessoais.</p>
 </footer>
 
 <script>
 (function(){
+  var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- animações ---------- */
+  // revelar ao rolar
+  var vistos = document.querySelectorAll(".rv, .foto-aut");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, {threshold:.18, rootMargin:"0px 0px -8% 0px"});
+    vistos.forEach(function(el){ io.observe(el); });
+  } else { vistos.forEach(function(el){ el.classList.add("on"); }); }
+
+  // números que contam
+  function formata(v, milhar){ return milhar ? Math.round(v).toLocaleString("pt-BR") : String(Math.round(v)); }
+  function contar(el){
+    var alvo = +el.dataset.conta, pre = el.dataset.prefixo || "", suf = el.dataset.sufixo || "", mil = !!el.dataset.milhar;
+    if(reduz){ el.textContent = pre + formata(alvo, mil) + suf; return; }
+    var ini = null, dur = 2000;
+    function passo(t){
+      if(!ini) ini = t;
+      var p = Math.min((t - ini) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + formata(alvo * e, mil) + suf;
+      if(p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  if("IntersectionObserver" in window){
+    var ion = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var card = e.target;
+        var n = card.querySelector("[data-conta]"); if(n) contar(n);
+        var b = card.querySelector("[data-largura]"); if(b) setTimeout(function(){ b.style.width = b.dataset.largura + "%"; }, 150);
+        ion.unobserve(card);
+      });
+    }, {threshold:.5});
+    document.querySelectorAll(".num").forEach(function(c){ ion.observe(c); });
+  }
+
+  // conversa: mensagens aparecem uma a uma
+  var chat = document.getElementById("chat"), dig = document.getElementById("digitando");
+  if(chat && "IntersectionObserver" in window){
+    var msgs = chat.querySelectorAll(".msg");
+    var ioc = new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      ioc.disconnect();
+      var i = 0;
+      (function proxima(){
+        if(i >= msgs.length){ dig.classList.remove("on"); return; }
+        var m = msgs[i++];
+        var ehEu = m.classList.contains("eu");
+        if(ehEu && !reduz){ dig.classList.add("on"); chat.insertBefore(dig, m); }
+        setTimeout(function(){ dig.classList.remove("on"); m.classList.add("on"); setTimeout(proxima, reduz ? 0 : 450); }, ehEu && !reduz ? 900 : 250);
+      })();
+    }, {threshold:.25});
+    ioc.observe(chat);
+  } else if(chat){ chat.querySelectorAll(".msg").forEach(function(m){ m.classList.add("on"); }); }
+
+  // linha do tempo que se preenche + barra de progresso + leve parallax da capa
+  var tempo = document.getElementById("tempo"), trilho = document.getElementById("trilho");
+  var itens = tempo ? tempo.querySelectorAll("li") : [];
+  var prog = document.getElementById("progresso"), fotoTopo = document.getElementById("foto-topo");
+  var agendado = false;
+  function aoRolar(){
+    agendado = false;
+    var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    if(prog) prog.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+    if(fotoTopo && !reduz && y < innerHeight) fotoTopo.style.transform = "translateY(" + (y * 0.35) + "px) scale(" + (1 + y / innerHeight * 0.08) + ")";
+    if(tempo){
+      var r = tempo.getBoundingClientRect(), meio = innerHeight * 0.65;
+      var p = Math.max(0, Math.min(1, (meio - r.top) / r.height));
+      trilho.style.height = (p * (r.height - 12)) + "px";
+      itens.forEach(function(li){ if(li.getBoundingClientRect().top < meio) li.classList.add("on"); });
+    }
+  }
+  addEventListener("scroll", function(){ if(!agendado){ agendado = true; requestAnimationFrame(aoRolar); } }, {passive:true});
+  aoRolar();
+
+  /* ---------- rastreamento ---------- */
   var ENDPOINT = "https://kuyxrgrruclsvdjooebg.supabase.co/functions/v1/bio-track";
   var WHATS = "5549998114221";
-
   function guardado(chave, gerar){
-    try{
-      var v = sessionStorage.getItem(chave);
-      if(!v){ v = gerar(); sessionStorage.setItem(chave, v); }
-      return v;
-    }catch(e){ return gerar(); }
+    try{ var v = sessionStorage.getItem(chave); if(!v){ v = gerar(); sessionStorage.setItem(chave, v); } return v; }
+    catch(e){ return gerar(); }
   }
   function aleatorio(n, abc){
     abc = abc || "abcdefghijklmnopqrstuvwxyz0123456789";
     var s = "", a = new Uint32Array(n);
-    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function(_,i){ a[i] = Math.random()*1e9; });
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for(var k=0;k<n;k++) a[k] = Math.random()*1e9;
     for(var i=0;i<n;i++) s += abc[a[i] % abc.length];
     return s;
   }
-
   var sessao = guardado("gp_sessao", function(){ return aleatorio(16); });
   var codigo = guardado("gp_codigo", function(){ return "GP-" + aleatorio(4, "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"); });
   var q = new URLSearchParams(location.search);
-  var base = {
-    sessao: sessao,
-    origem: document.referrer || null,
-    utm_source: q.get("utm_source"),
-    utm_medium: q.get("utm_medium"),
-    utm_campaign: q.get("utm_campaign"),
-    utm_content: q.get("utm_content"),
-    pagina: location.pathname
-  };
-
+  var base = { sessao: sessao, origem: document.referrer || null, utm_source: q.get("utm_source"), utm_medium: q.get("utm_medium"),
+               utm_campaign: q.get("utm_campaign"), utm_content: q.get("utm_content"), pagina: location.pathname };
   function enviar(evento, extra){
-    var dados = Object.assign({ evento: evento }, base, extra || {});
-    var corpo = JSON.stringify(dados);
-    try{
-      if(navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([corpo], {type:"text/plain"}))) return;
-    }catch(e){}
+    var corpo = JSON.stringify(Object.assign({ evento: evento }, base, extra || {}));
+    try{ if(navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([corpo], {type:"text/plain"}))) return; }catch(e){}
     try{ fetch(ENDPOINT, {method:"POST", body:corpo, keepalive:true, headers:{"content-type":"text/plain"}}); }catch(e){}
   }
-
-  // mensagem pronta com código de rastreio
   var msg = "Olá, Elieser! Vim pelo site do Governo Próprio e quero entender como governar o tributo da minha empresa. (" + codigo + ")";
   var link = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
   document.querySelectorAll(".js-wa").forEach(function(a){
@@ -218,15 +415,12 @@
   });
   var ig = document.getElementById("link-ig");
   if(ig) ig.addEventListener("click", function(){ enviar("clique_instagram"); });
-
-  // visita (uma por sessão)
   var jaContou = false;
   try{ jaContou = sessionStorage.getItem("gp_visita") === "1"; sessionStorage.setItem("gp_visita","1"); }catch(e){}
   if(!jaContou) enviar("visita");
 
-  // botão flutuante depois que o topo sai da tela
-  var flutua = document.getElementById("flutua");
-  var topo = document.getElementById("cta-topo");
+  // botão flutuante
+  var flutua = document.getElementById("flutua"), topo = document.getElementById("cta-topo");
   if("IntersectionObserver" in window && flutua && topo){
     new IntersectionObserver(function(e){ flutua.classList.toggle("on", !e[0].isIntersecting); }).observe(topo);
   }
