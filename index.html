@@ -68,6 +68,19 @@
   .rolar::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:desce 1.6s infinite}
   @keyframes desce{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
+  /* telas largas: foto à direita, texto à esquerda, rosto sempre visível */
+  @media (min-width:860px){
+    .hero{align-items:center}
+    .hero .foto{left:34%}
+    .hero .foto img{object-position:50% 18%}
+    .hero::after{background:
+      linear-gradient(90deg,var(--bg) 30%,rgba(7,9,10,.75) 42%,rgba(7,9,10,.1) 62%,transparent 80%),
+      linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
+    .hero .wrap{max-width:1120px;padding:0 48px}
+    .hero h1,.hero .sub,.hero .cta,.hero .cta-nota{max-width:460px}
+    .hero .cta-nota{text-align:left}
+  }
+
   /* botão */
   .cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:17px 20px;border-radius:14px;background:var(--verde);color:#04130a;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 12px 34px rgba(34,197,94,.3);transition:transform .15s ease}
   .cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:brilho 3.2s ease-in-out infinite}
@@ -150,7 +163,62 @@
   .ig{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:14px;border-radius:14px;border:1px solid var(--line);color:var(--txt);text-decoration:none;font-weight:600;background:var(--card)}
   .ig svg{width:20px;height:20px}
 
-  footer{padding:28px 0 110px;color:#6f706b;font-size:.76rem;text-align:center}
+  footer{padding:28px 0 240px;color:#6f706b;font-size:.76rem;text-align:center}
+
+  /* ---------- palco dos bonecos ---------- */
+  .palco{position:fixed;left:0;right:0;bottom:80px;height:132px;pointer-events:none;z-index:9;opacity:0;transition:opacity .4s}
+  .palco.on{opacity:1}
+  .palco .chao{position:absolute;left:3%;right:3%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+  .palco .limite{position:absolute;inset:0;max-width:760px;margin:0 auto}
+  .ator{position:absolute;bottom:4px;width:64px;height:90px;margin-left:-32px;transition:left .35s linear}
+  .ator svg{width:100%;height:100%;overflow:visible;transition:transform .25s}
+  .ator.virado svg{transform:scaleX(-1)}
+  .ator g{transform-box:view-box}
+  .fala{position:absolute;bottom:96px;left:50%;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;white-space:nowrap;background:#fff;color:#111;font:700 .72rem/1.2 Inter,sans-serif;padding:6px 9px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .25s, transform .25s}
+  .fala::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
+  .fala.on{opacity:1;transform:translateX(-50%) scale(1)}
+  .fala.dir{left:auto;right:-6px;transform:scale(.6);transform-origin:90% 100%}
+  .fala.dir.on{transform:scale(1)}
+  .fala.dir::after{left:auto;right:22px}
+  .fala.esq{left:-6px;transform:scale(.6);transform-origin:10% 100%}
+  .fala.esq.on{transform:scale(1)}
+  .fala.esq::after{left:22px}
+
+  /* corrida */
+  .perna,.braco,.corpo,.cabeca{transition:transform .25s}
+  .eli .p1{transform-origin:34px 72px}.eli .p2{transform-origin:46px 72px}
+  .eli .b1{transform-origin:58px 44px}.eli .b2{transform-origin:22px 44px}
+  .lula .p1{transform-origin:34px 74px}.lula .p2{transform-origin:46px 74px}
+  .lula .b1{transform-origin:59px 45px}.lula .b2{transform-origin:21px 45px}
+  .ator .corpo{transform-origin:40px 104px}
+  .correndo .p1{animation:passo .32s ease-in-out infinite alternate}
+  .correndo .p2{animation:passo .32s ease-in-out infinite alternate-reverse}
+  .correndo .b2{animation:passo .32s ease-in-out infinite alternate}
+  .correndo .corpo{animation:quica .16s ease-in-out infinite alternate}
+  @keyframes passo{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+  @keyframes quica{to{transform:translateY(-3px)}}
+  /* poses */
+  .eli.nao .b1{transform:rotate(-125deg)}
+  .eli.tchau .b1{animation:acena .45s ease-in-out infinite alternate}
+  @keyframes acena{from{transform:rotate(-150deg)}to{transform:rotate(-105deg)}}
+  .eli.ri .cabeca{animation:ri .25s ease-in-out infinite alternate}
+  @keyframes ri{to{transform:translateY(-1.5px) rotate(-4deg)}}
+  .lula.espreita .corpo{animation:espreita .9s ease-in-out infinite}
+  @keyframes espreita{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
+  .lula.pega .b1,.lula.correndo .b1{transform:rotate(-80deg)}
+  .lula.caido .corpo{transform:rotate(78deg) translateX(6px)}
+  .lula.sentado .corpo{transform:translateY(12px)}
+  .lula.sentado .p1,.lula.sentado .p2{transform:rotate(-80deg)}
+  .lula.sentado .cabeca{transform:rotate(8deg) translateY(1px)}
+  .lula .suor{opacity:0;transition:opacity .3s}
+  .lula.sentado .suor,.lula.caido .suor{opacity:1;animation:pinga 1s ease-in infinite}
+  @keyframes pinga{from{transform:translateY(0)}to{transform:translateY(6px);opacity:0}}
+  .eli .nota{opacity:0}
+  .eli.solta .nota{animation:voa 1.1s ease-out infinite}
+  .eli.solta .nota:nth-of-type(2){animation-delay:.35s}
+  .eli.solta .nota:nth-of-type(3){animation-delay:.7s}
+  @keyframes voa{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(-26px,-34px) rotate(-50deg)}}
+  .eli .nota{transform-box:fill-box;transform-origin:center}
   footer p + p{margin-top:8px}
 
   .flutua{position:fixed;left:50%;bottom:14px;transform:translate(-50%,130px);width:calc(100% - 28px);max-width:500px;z-index:10;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -162,6 +230,7 @@
     .rv,.msg{opacity:1;transform:none}
     .hero .linha span{transform:none}
   }
+  @media (min-width:860px){ .palco{bottom:20px} footer{padding-bottom:180px} }
 </style>
 </head>
 <body>
@@ -297,6 +366,73 @@
   </a>
 </div>
 
+<!-- PALCO: o Lula tenta pegar o dinheiro, o Elieser foge -->
+<div class="palco" id="palco" aria-hidden="true">
+  <div class="chao"></div>
+  <div class="limite">
+    <!-- LULA -->
+    <div class="ator lula" id="ator-lula">
+      <span class="fala" id="fala-lula"></span>
+      <svg viewBox="0 0 80 112">
+        <g class="corpo">
+          <g class="perna p2"><rect x="42" y="72" width="10" height="28" rx="4" fill="#18223a"/><ellipse cx="49" cy="102" rx="8" ry="3.6" fill="#0b0b0b"/></g>
+          <g class="perna p1"><rect x="29" y="72" width="10" height="28" rx="4" fill="#1d2945"/><ellipse cx="36" cy="102" rx="8" ry="3.6" fill="#111"/></g>
+          <g class="braco b2"><path d="M21 45 q-7 11 -5 23" stroke="#1d2945" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="16" cy="69" r="4" fill="#e7b892"/></g>
+          <path d="M17 43 Q40 34 63 43 Q66 62 62 76 Q40 82 18 76 Q14 62 17 43Z" fill="#23304f" stroke="#33426a" stroke-width="1"/>
+          <path d="M34 39 L40 53 L46 39Z" fill="#f4f4f4"/>
+          <path d="M39 41 L41 41 L42.6 56 L40 59.5 L37.4 56Z" fill="#d4202a"/>
+          <rect x="35" y="32" width="10" height="8" fill="#dcaa84"/>
+          <g class="cabeca">
+            <ellipse cx="40" cy="22" rx="12.5" ry="12.5" fill="#e7b892"/>
+            <path d="M28 20 q-1 -9 5 -13 q-4 6 -2 13Z" fill="#cfcfcf"/>
+            <path d="M52 20 q1 -9 -5 -13 q4 6 2 13Z" fill="#cfcfcf"/>
+            <path d="M32 9 q8 -5 16 0 q-8 -2 -16 0Z" fill="#d8d8d8"/>
+            <path d="M27.5 21 q0 16 12.5 16.5 q12.5 -.5 12.5 -16.5 q-3 8 -7 8.5 q-2 -3 -5.5 -3 q-3.5 0 -5.5 3 q-4 -.5 -7 -8.5Z" fill="#f2f2f2"/>
+            <path d="M34.5 27.5 q5.5 -3 11 0 q-5.5 2 -11 0Z" fill="#e3e3e3"/>
+            <path d="M33 15.5 h5 M42 15.5 h5" stroke="#bdbdbd" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="35.5" cy="18.8" r="1.3" fill="#2a1a10"/><circle cx="44.5" cy="18.8" r="1.3" fill="#2a1a10"/>
+            <path d="M40 19 q2 4 -.5 5" stroke="#c98d68" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <path class="suor" d="M54 14 q2 3 0 5 q-2 -2 0 -5Z" fill="#7cc7ff"/>
+          </g>
+          <g class="braco b1"><path d="M59 45 q8 10 6 22" stroke="#23304f" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="65" cy="68" r="4.2" fill="#e7b892"/></g>
+        </g>
+      </svg>
+    </div>
+    <!-- ELIESER -->
+    <div class="ator eli" id="ator-eli">
+      <span class="fala" id="fala-eli"></span>
+      <svg viewBox="0 0 80 112">
+        <g class="corpo">
+          <g class="perna p2"><rect x="41" y="70" width="10.5" height="30" rx="4" fill="#0e0e0e"/><ellipse cx="48" cy="102" rx="8" ry="3.8" fill="#eaeaea"/></g>
+          <g class="perna p1"><rect x="29" y="70" width="10.5" height="30" rx="4" fill="#141414"/><ellipse cx="36" cy="102" rx="8" ry="3.8" fill="#fff"/></g>
+          <g class="braco b2">
+            <path d="M22 44 q-9 10 -6 24" stroke="#c58a60" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M12 69 q-9 3 -9 13 q0 10 11 10 q11 0 11 -10 q0 -10 -9 -13Z" fill="#16a34a" stroke="#0f7a35" stroke-width="1"/>
+            <rect x="10" y="65" width="8" height="5" rx="2" fill="#0f7a35"/>
+            <text x="14" y="86" font-size="11" font-weight="800" text-anchor="middle" fill="#eafff1" font-family="Arial">$</text>
+          </g>
+          <rect class="nota" x="6" y="62" width="12" height="7" rx="1" fill="#34d399" stroke="#065f46" stroke-width=".8"/>
+          <rect class="nota" x="10" y="58" width="12" height="7" rx="1" fill="#6ee7b7" stroke="#065f46" stroke-width=".8"/>
+          <rect class="nota" x="4" y="56" width="12" height="7" rx="1" fill="#34d399" stroke="#065f46" stroke-width=".8"/>
+          <path d="M14 42 Q40 31 66 42 L58 72 L22 72Z" fill="#1c1c1c" stroke="#3d3d3d" stroke-width="1.2"/>
+          <path d="M30 50 q10 4 20 0" stroke="#2c2c2c" stroke-width="1.2" fill="none"/>
+          <path d="M33.5 37 q6.5 11 13 0" stroke="#cfcfcf" stroke-width=".9" fill="none"/>
+          <rect x="34.5" y="31" width="11" height="8" fill="#c58a60"/>
+          <g class="cabeca">
+            <ellipse cx="40" cy="22" rx="11" ry="12" fill="#d39b72"/>
+            <path d="M29 21 q0 15 11 16 q11 -1 11 -16 q-3 7 -11 7 q-8 0 -11 -7Z" fill="#161616"/>
+            <circle cx="30.5" cy="13" r="4.6" fill="#111"/><circle cx="35.5" cy="9" r="5.2" fill="#111"/><circle cx="41.5" cy="8" r="5.4" fill="#111"/><circle cx="47.5" cy="10.5" r="5" fill="#111"/><circle cx="50.5" cy="15.5" r="3.4" fill="#111"/><circle cx="29" cy="17.5" r="2.6" fill="#111"/>
+            <rect x="30.5" y="17.5" width="8.5" height="6" rx="2.4" fill="#070707"/><rect x="41.5" y="17.5" width="8.5" height="6" rx="2.4" fill="#070707"/>
+            <path d="M39 19.5 h2.5" stroke="#070707" stroke-width="1.4"/>
+            <path d="M32 19 l2.5 -.6 M43 19 l2.5 -.6" stroke="#9aa0a6" stroke-width=".8" stroke-linecap="round"/>
+          </g>
+          <g class="braco b1"><path d="M58 44 q8 10 6 22" stroke="#d39b72" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="64.5" cy="67.5" r="4.6" fill="#d39b72"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
 <footer class="wrap">
   <p>© 2026 Governo Próprio · Elieser Camargo</p>
   <p>Resultados individuais variam conforme a situação de cada empresa.</p>
@@ -380,6 +516,53 @@
       itens.forEach(function(li){ if(li.getBoundingClientRect().top < meio) li.classList.add("on"); });
     }
   }
+  /* ---------- a perseguição: o Lula tenta pegar o dinheiro ---------- */
+  var palco = document.getElementById("palco");
+  var eli = document.getElementById("ator-eli"), lula = document.getElementById("ator-lula");
+  var falaEli = document.getElementById("fala-eli"), falaLula = document.getElementById("fala-lula");
+  var POSES = ["correndo","nao","tchau","ri","solta","espreita","pega","caido","sentado","virado"];
+  function lerp(a, b, t){ return a + (b - a) * Math.max(0, Math.min(1, t)); }
+  function ator(el, fala, x, poses, texto){
+    el.style.left = x + "%";
+    POSES.forEach(function(c){ el.classList.toggle(c, poses.indexOf(c) > -1); });
+    fala.classList.toggle("on", !!texto);
+    if(texto) fala.textContent = texto;
+    fala.classList.toggle("dir", x > 72);
+    fala.classList.toggle("esq", x < 22);
+  }
+  function cena(p){
+    if(!palco) return;
+    palco.classList.toggle("on", p > 0.06);
+    var t;
+    if(p < 0.30){            // 1. o Lula aparece de fininho
+      t = (p - 0.06) / 0.24;
+      ator(eli, falaEli, 62, [], t > 0.55 ? "Meu lucro 💰" : "");
+      ator(lula, falaLula, lerp(-12, 36, t), ["espreita"], t > 0.25 ? "Que dinheirinho bonito…" : "");
+    } else if(p < 0.42){     // 2. ele estica a mão, o Elieser diz não
+      t = (p - 0.30) / 0.12;
+      ator(lula, falaLula, lerp(36, 46, t), ["pega"], "");
+      ator(eli, falaEli, 62, ["virado","nao"], "Nem vem! ✋");
+    } else if(p < 0.66){     // 3. correria
+      t = (p - 0.42) / 0.24;
+      ator(eli, falaEli, lerp(62, 86, t), ["correndo","solta"], t > 0.5 ? "Governo Próprio! 😎" : "");
+      ator(lula, falaLula, lerp(46, 70, t), ["correndo"], t <= 0.5 ? "Volta aqui! É imposto!" : "");
+    } else if(p < 0.84){     // 4. o Lula pula e cai
+      t = (p - 0.66) / 0.18;
+      ator(eli, falaEli, 86, ["virado","ri","nao"], t > 0.45 ? "Tá tudo dentro da lei!" : "");
+      ator(lula, falaLula, lerp(70, 76, t), t > 0.45 ? ["caido"] : ["pega","correndo"], t > 0.45 ? "Aaai!" : "Te peguei!");
+    } else {                 // 5. ele desiste
+      t = (p - 0.84) / 0.16;
+      ator(lula, falaLula, lerp(66, 30, Math.min(1, t * 2.5)), t < 0.4 ? ["correndo"] : ["sentado"], t < 0.4 ? "" : "Desisto…");
+      ator(eli, falaEli, 86, ["virado","tchau"], "Tchau, presidente! 💸");
+    }
+  }
+  var aoRolarBase = aoRolar;
+  aoRolar = function(){
+    aoRolarBase();
+    var h = document.documentElement.scrollHeight - innerHeight;
+    cena(h > 0 ? scrollY / h : 0);
+  };
+
   addEventListener("scroll", function(){ if(!agendado){ agendado = true; requestAnimationFrame(aoRolar); } }, {passive:true});
   aoRolar();
 
