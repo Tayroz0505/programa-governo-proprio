@@ -108,6 +108,15 @@
   .foto-aut figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;font-family:Sora,sans-serif;font-weight:700;font-size:1.05rem;line-height:1.3}
   .foto-aut figcaption small{display:block;font-family:Inter,sans-serif;font-weight:500;color:var(--mute);font-size:.8rem;margin-top:2px}
 
+  /* foto recortada sobre o fundo do site */
+  .recorte{position:relative;text-align:center;padding-top:8px}
+  .recorte .halo{position:absolute;left:50%;top:12%;width:320px;height:320px;margin-left:-160px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.30) 0%,rgba(232,180,106,.14) 42%,transparent 70%);filter:blur(12px);animation:respira 6s ease-in-out infinite}
+  @keyframes respira{50%{transform:scale(1.08);opacity:.8}}
+  .recorte img{position:relative;width:min(72%,300px);margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%);filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));transform:translateY(40px) scale(.96);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .recorte.on img{transform:none}
+  .recorte figcaption{position:relative;margin-top:-34px;font-family:Sora,sans-serif;font-weight:700;font-size:1.15rem}
+  .recorte figcaption small{display:block;font-family:Inter,sans-serif;font-weight:500;color:var(--mute);font-size:.82rem;margin-top:2px}
+
   /* história em linha do tempo */
   .tempo{position:relative;margin-top:26px;padding-left:26px}
   .tempo::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
@@ -335,8 +344,9 @@
 
   <!-- AUTORIDADE -->
   <section>
-    <figure class="foto-aut rv">
-      <img src="img/avenida.webp" alt="Elieser Camargo à noite na cidade" loading="lazy" style="object-position:50% 30%">
+    <figure class="recorte rv">
+      <div class="halo" aria-hidden="true"></div>
+      <img src="img/eli-recorte.webp" alt="Elieser Camargo de camiseta preta e óculos escuros" loading="lazy">
       <figcaption>Do meu negócio para o seu.<small>Elieser Camargo · Governo Próprio</small></figcaption>
     </figure>
   </section>
